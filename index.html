@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Wambo!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Flowers Container -->
+    <div id="flowers-container"></div>
+
+    <!-- Scene 1: Greeting -->
+    <div id="scene-greeting" class="scene active">
+        <div class="glass">
+            <h1 class="title">Happy Valentine's Day Wambo</h1>
+            <div class="heart-container">
+                <button id="start-btn" class="heart-btn">❤️</button>
+                <p class="instruction">Press the heart</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 2: The Question -->
+    <div id="scene-question" class="scene hidden">
+        <!-- We don't wrap this one so the buttons have room to run away -->
+        <h1 class="question-text">Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yes-btn" class="btn yes-btn">YES</button>
+            <button id="no-btn" class="btn no-btn">NO</button>
+        </div>
+    </div>
+
+    <!-- Scene 3: Celebration -->
+    <div id="scene-celebration" class="scene hidden">
+        <h1>I knew you'd say Yes! ❤️</h1>
+        
+        <!-- Slideshow Container -->
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide fade">
+                <img src="photo1.jpeg" alt="Photo 1" onerror="this.onerror=null; this.parentElement.innerText='Cannot load photo1.jpeg';">
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide fade">
+                <img src="photo2.jpeg" alt="Photo 2" onerror="this.onerror=null; this.parentElement.innerText='Cannot load photo2.jpeg';">
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide fade">
+                <img src="photo3.jpeg" alt="Photo 3" onerror="this.onerror=null; this.parentElement.innerText='Cannot load photo3.jpeg';">
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide fade">
+                <img src="photo4.jpeg" alt="Photo 4" onerror="this.onerror=null; this.parentElement.innerText='Cannot load photo4.jpeg';">
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide fade">
+                <img src="photo5.jpeg" alt="Photo 5" onerror="this.onerror=null; this.parentElement.innerText='Cannot load photo5.jpeg';">
+            </div>
+
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+        <br>
+        <div style="text-align:center">
+            <span class="dot" onclick="currentSlide(1)"></span> 
+            <span class="dot" onclick="currentSlide(2)"></span> 
+            <span class="dot" onclick="currentSlide(3)"></span> 
+            <span class="dot" onclick="currentSlide(4)"></span> 
+            <span class="dot" onclick="currentSlide(5)"></span> 
+        </div>
+
+        <!-- Music Player (Hidden) -->
+        <!-- Using a YouTube embed for "When I Was Your Man" by Bruno Mars -->
+        <div id="music-player"></div>
+    </div>
+
+    <!-- Popup: Don't Leave Yet -->
+    <div id="popup-dont-leave" class="popup hidden">
+        <div class="glass popup-content">
+            <h2>Wait! Don't leave yet my love...</h2>
+            <p>I have something special written for you.</p>
+            <button id="goto-poem-btn" class="btn yes-btn">Read Poem</button>
+        </div>
+    </div>
+
+    <!-- Scene 4: The Poem -->
+    <div id="scene-poem" class="scene hidden">
+        <div class="glass poem-container">
+            <h1 class="title" style="font-size: 3rem;">For My Wambo</h1>
+            <div class="poem-text">
+                <p>In the garden of my life, you are the fairest bloom,</p>
+                <p>Chasing away the shadows, dispelling every gloom.</p>
+                <p>Three years of laughter, of memories so sweet,</p>
+                <p>With you, my darling Wambo, my life is complete.</p>
+                <br>
+                <p>So be my Valentine, today and for all time,</p>
+                <p>My partner, my best friend, my love so sublime.</p>
+            </div>
+            <div class="animated-roses">
+                <div class="rose-anim left">🌹</div>
+                <div class="rose-anim right">🌹</div>
+            </div>
+            <div class="timer-container">
+                <p>Next surprise in: <span id="poem-timer">60</span>s</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: Always & Forever -->
+    <div id="popup-final" class="popup hidden">
+        <div class="glass popup-content">
+            <h1>I will always love you</h1>
+            <h2 style="font-family: 'Dancing Script', cursive; color: #d63384;">as I said, always and forever</h2>
+            <p>❤️</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
